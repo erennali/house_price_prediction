@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>California Ev Fiyat Tahmini</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .student-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-size: 0.9em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .btn-predict {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-predict:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            display: none;
+            animation: slideIn 0.5s;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .result .price {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .result .details {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .result .details p {
+            margin: 5px 0;
+            font-size: 1em;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ff4444;
+            color: white;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+            animation: shake 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .info-box h3 {
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #424242;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 California Ev Fiyat Tahmini</h1>
+            <p>Çoklu Doğrusal Regresyon Modeli</p>
+            <div class="student-info">
+                <strong>Öğrenci:</strong> Eren Ali Koca<br>
+                <strong>Numara:</strong> 2212721021<br>
+                <strong>Ders:</strong> BLG-407 Makine Öğrenmesi
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>📊 Model Hakkında</h3>
+                <p>
+                    Bu uygulama, California Housing Dataset üzerinde eğitilmiş çoklu doğrusal regresyon
+                    modelini kullanarak ev fiyatı tahmini yapar. Backward Elimination yöntemi ile
+                    en önemli öznitelikler seçilmiştir.
+                </p>
+            </div>
+
+            <form id="predictionForm">
+                {% for feature, description in features.items() %}
+                <div class="form-group">
+                    <label for="{{ feature }}">{{ description }}</label>
+                    <input
+                        type="number"
+                        step="0.01"
+                        id="{{ feature }}"
+                        name="{{ feature }}"
+                        required
+                        placeholder="{{ description }} giriniz"
+                    >
+                    <small>Öznitelik: {{ feature }}</small>
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="btn-predict">
+                    🎯 Fiyat Tahmini Yap
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Tahmin yapılıyor...</p>
+            </div>
+
+            <div class="error" id="error"></div>
+
+            <div class="result" id="result">
+                <h2>📈 Tahmin Sonucu</h2>
+                <div class="price" id="price"></div>
+                <div class="details">
+                    <p><strong>Model Çıktısı:</strong> <span id="rawPrediction"></span></p>
+                    <p><strong>Dolar Karşılığı:</strong> $<span id="dollarPrice"></span></p>
+                    <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.9;">
+                        💡 Bu tahmin, eğitilmiş çoklu doğrusal regresyon modeli tarafından yapılmıştır.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // UI elementleri
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            const error = document.getElementById('error');
+            const submitBtn = document.querySelector('.btn-predict');
+
+            // Önceki sonuçları temizle
+            result.classList.remove('show');
+            error.classList.remove('show');
+            loading.classList.add('show');
+            submitBtn.disabled = true;
+
+            // Form verilerini topla
+            const formData = new FormData(this);
+
+            try {
+                // API'ye istek gönder
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                loading.classList.remove('show');
+                submitBtn.disabled = false;
+
+                if (data.success) {
+                    // Başarılı tahmin
+                    document.getElementById('price').textContent =
+                        '$' + data.prediction_dollars.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+
+                    document.getElementById('rawPrediction').textContent =
+                        data.prediction.toFixed(4);
+
+                    document.getElementById('dollarPrice').textContent =
+                        data.prediction_dollars.toLocaleString('en-US', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        });
+
+                    result.classList.add('show');
+                } else {
+                    // Hata durumu
+                    error.textContent = '❌ ' + data.error;
+                    error.classList.add('show');
+                }
+
+            } catch (err) {
+                loading.classList.remove('show');
+                submitBtn.disabled = false;
+                error.textContent = '❌ Sunucu hatası: ' + err.message;
+                error.classList.add('show');
+            }
+        });
+
+        // Sayı girişlerini sınırla (Latitude ve Longitude hariç - negatif değer alabilirler)
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            // Latitude ve Longitude alanlarını atla
+            if (input.id === 'Latitude' || input.id === 'Longitude') {
+                return;
+            }
+            input.addEventListener('input', function() {
+                if (this.value < 0) this.value = 0;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hata - Ev Fiyat Tahmini</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .error-container {
+            max-width: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            text-align: center;
+        }
+
+        .error-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ff4444;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            background: #ffebee;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff4444;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .error-message h3 {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+
+        .error-message p {
+            color: #424242;
+            line-height: 1.6;
+        }
+
+        .instructions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #1976D2;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            color: #424242;
+        }
+
+        .instructions li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        .instructions code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .btn-home {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">⚠️</div>
+        <h1>Uygulama Başlatılamadı</h1>
+
+        <div class="error-message">
+            <h3>Hata Mesajı:</h3>
+            <p>{{ message }}</p>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Çözüm Adımları:</h3>
+            <ol>
+                <li>
+                    <strong>Jupyter Notebook'u çalıştırın:</strong><br>
+                    <code>house_price_prediction.ipynb</code> dosyasını açın ve tüm hücreleri çalıştırın.
+                </li>
+                <li>
+                    <strong>Model dosyalarının oluşturulduğunu kontrol edin:</strong><br>
+                    - <code>house_price_model.pkl</code><br>
+                    - <code>scaler.pkl</code><br>
+                    - <code>selected_features.pkl</code>
+                </li>
+                <li>
+                    <strong>Flask uygulamasını yeniden başlatın:</strong><br>
+                    <code>python app.py</code>
+                </li>
+            </ol>
+        </div>
+
+        <a href="/" class="btn-home">🏠 Ana Sayfaya Dön</a>
+    </div>
+</body>
+</html>
